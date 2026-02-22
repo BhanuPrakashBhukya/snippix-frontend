@@ -1,0 +1,120 @@
+.user-list {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.header {
+  padding: 16px;
+  font-weight: 600;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.search {
+  margin: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+
+.search:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+.users {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5f5 transparent;
+}
+
+.users::-webkit-scrollbar {
+  width: 8px;
+}
+
+.users::-webkit-scrollbar-thumb {
+  background-color: #cbd5f5;
+  border-radius: 10px;
+}
+
+.users::-webkit-scrollbar-thumb:hover {
+  background-color: #94a3b8;
+}
+
+.user {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.user:hover {
+  background: #f1f5f9;
+}
+
+.user.active {
+  background: #e0ecff;
+}
+
+.avatar {
+  height: 42px;
+  width: 42px;
+  border-radius: 50%;
+  background: #3b82f6;
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+  color: white;
+}
+
+.meta {
+  flex: 1;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.last {
+  color: #64748b;
+}
+
+.badge {
+  background: #ef4444;
+  border-radius: 999px;
+  padding: 2px 6px;
+  font-size: 11px;
+  color: white;
+}
+
+.dot {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  height: 10px;
+  width: 10px;
+  background: #94a3b8;
+  border-radius: 50%;
+  border: 2px solid white;
+}
+
+
+.dot.online {
+  background: #22c55e;
+  /* THIS is perfect green usage */
+}
+
+.last.typing {
+  color: #22c55e;
+  font-weight: 500;
+}

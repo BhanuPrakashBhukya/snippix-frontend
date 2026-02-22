@@ -1,0 +1,9 @@
+<app-navbar *ngIf="auth.isAuthenticated"></app-navbar>
+
+<div class="app-shell" *ngIf="auth.isAuthenticated">
+    <app-chat-window class="chat"></app-chat-window>
+    <app-user-list class="sidebar"></app-user-list>
+    <!-- <app-chat-info class="info"></app-chat-info> -->
+</div>
+
+<router-outlet *ngIf="!auth.isAuthenticated"></router-outlet>

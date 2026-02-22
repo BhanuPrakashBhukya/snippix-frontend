@@ -1,0 +1,31 @@
+<div class="user-list">
+
+  <div class="header">Messages</div>
+
+  <input class="search" placeholder="Search chats..." />
+
+  <div class="users">
+    <div
+      class="user"
+      *ngFor="let u of users"
+      [class.active]="u.keycloakUserId === selectedId"
+      (click)="select(u)"
+    >
+      <div class="avatar">{{ u.fullName[0] }}</div>
+
+      <div class="meta">
+        <div class="row">
+          <span class="name">{{ u.fullName }}</span>
+          <span class="time">12:40</span>
+        </div>
+
+        <div class="row">
+          <!-- <span class="last">{{ u.lastActiveAt }}</span> -->
+           <span class="last">{{ u.lastActiveAt | date: 'HH:mm' }}</span>
+          <span class="badge" *ngIf="u.unread">{{ u.unread }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

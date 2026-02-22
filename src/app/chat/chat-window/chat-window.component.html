@@ -1,0 +1,56 @@
+<div class="chat-window" *ngIf="activeChat; else empty">
+
+  <!-- Header -->
+  <div class="chat-header">
+    <div class="left">
+      <div class="avatar">{{ activeChat.fullName[0] }}</div>
+  
+      <div class="header-meta">
+        <div class="title">{{ activeChat.fullName }}</div>
+        <div class="status" [class.online]="online$ | async" [class.offline]="!(online$ | async)">
+          {{ (online$ | async) ? 'Online' : 'Offline' }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Messages -->
+  <div class="messages">
+    <div class="messages-inner" #messagesContainer>
+
+      <div class="msg-row" *ngFor="let m of messages" [class.me]="m.mine">
+        <div class="bubble">
+
+          <div class="text">
+            {{ m.text }}
+          </div>
+
+          <div class="meta">
+            <span class="time">{{ m.time }}</span>
+            <span *ngIf="m.mine" class="ticks" [class.delivered]="m.delivered && !m.seen" [class.read]="m.seen">
+            
+              {{ m.seen
+              ? '✔✔👁️'
+              : (m.delivered ? '✔✔' : '✔') }}
+            </span>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Input -->
+  <div class="input-bar">
+    <input [(ngModel)]="draft" placeholder="Type a message..." (keydown.enter)="send()" />
+    <button (click)="send()">Send</button>
+  </div>
+
+</div>
+
+<ng-template #empty>
+  <div class="empty-state">
+    Select a conversation to start chatting
+  </div>
+</ng-template>
